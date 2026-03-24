@@ -1,0 +1,38 @@
+{
+  "name": "claude-desktop-mcp-windows",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "type": "module",
+  "description": "A MCP tool to interact with the Claude desktop app on Windows via UI Automation",
+  "author": "Kang",
+  "license": "MIT",
+  "bin": {
+    "claude-desktop-mcp-windows": "dist/index.js"
+  },
+  "scripts": {
+    "dev": "npx tsx index.ts",
+    "build": "tsc && npm run copy-scripts",
+    "copy-scripts": "node -e \"const fs=require('fs');const path=require('path');fs.mkdirSync('dist/scripts',{recursive:true});fs.readdirSync('scripts').forEach(f=>fs.copyFileSync(path.join('scripts',f),path.join('dist','scripts',f)))\"",
+    "prepare": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.2"
+  },
+  "files": [
+    "dist",
+    "scripts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "win32"
+  ]
+}
